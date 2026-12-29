@@ -1,0 +1,84 @@
+:root {
+  --primary: #2563eb;
+  --danger: #dc2626;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 13px; color: var(--text); background: #f1f5f9; }
+.hidden { display: none !important; }
+
+.rec { display: flex; flex-direction: column; height: 100vh; padding: 12px; gap: 10px; }
+
+.head { display: flex; align-items: center; gap: 9px; }
+.head img { width: 28px; height: 28px; border-radius: 7px; }
+.title { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
+.title b { font-size: 14px; }
+.title span { font-size: 11px; color: var(--muted); }
+.close { border: 1px solid var(--border); background: #fff; border-radius: 7px; width: 28px; height: 28px; cursor: pointer; color: var(--muted); }
+.close:hover { color: var(--text); background: #f8fafc; }
+
+.preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid #cbd5e1;
+  flex: 0 0 auto;
+}
+#preview { width: 100%; height: 100%; object-fit: contain; display: block; background: #0f172a; }
+.placeholder {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #94a3b8; gap: 4px; pointer-events: none;
+}
+.placeholder p { margin: 6px 0 0; font-size: 13px; color: #cbd5e1; }
+.placeholder small { font-size: 11px; }
+.ring { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #334155; border-top-color: #ef4444; }
+
+.badge {
+  position: absolute; left: 10px; top: 10px;
+  background: rgba(15, 23, 42, .8); color: #fff;
+  padding: 4px 9px; border-radius: 999px; font-size: 11px;
+  display: flex; align-items: center; gap: 6px;
+}
+.badge i { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; animation: blink 1s infinite; }
+.badge.paused i { background: #f59e0b; animation: none; }
+@keyframes blink { 50% { opacity: .25; } }
+
+.countdown {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 68px; font-weight: 800; color: #fff;
+  background: rgba(15, 23, 42, .55);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, .4);
+}
+
+.timer-row { display: flex; align-items: baseline; justify-content: space-between; }
+.timer { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+.hint { font-size: 11px; color: var(--muted); text-align: right; }
+
+.options { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 9px; }
+.opt { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); }
+.opt select { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 12px; color: var(--text); background: #fff; }
+.opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.check { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #334155; cursor: pointer; }
+.check input { accent-color: var(--primary); }
+
+.controls { display: flex; gap: 8px; }
+.btn { flex: 1; border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 9px 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.btn:hover { background: #f8fafc; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { background: #1d4ed8; }
+.btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn.danger:hover { background: #b91c1c; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.result { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 8px; padding: 8px 10px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.link { border: none; background: none; color: #047857; font-weight: 600; cursor: pointer; font-size: 12px; white-space: nowrap; }
+
+.safety { margin: auto 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; text-align: center; }

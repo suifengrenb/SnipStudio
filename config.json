@@ -1,0 +1,14 @@
+{
+  "format": "png",
+  "jpeg_quality": 92,
+  "record_fps": 30,
+  "countdown": 3,
+  "hotkeys": {
+    "capture": "F1",
+    "record": "F2",
+    "pin": "F3"
+  },
+  "auto_save_history": true,
+  "auto_copy": true,
+  "smart_name": true
+}

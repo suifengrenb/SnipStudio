@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "截屏录屏工作台 · SnipStudio",
+  "version": "1.0.0",
+  "description": "快速截屏、选区截取、截图标注编辑与标签页/屏幕录屏，全部本地处理，不上传任何内容。",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage",
+    "downloads",
+    "clipboardWrite",
+    "tabCapture",
+    "unlimitedStorage",
+    "notifications"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "截屏录屏工作台",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "capture-quick": {
+      "suggested_key": { "default": "Alt+S" },
+      "description": "快速截取当前可见画面并打开编辑器"
+    },
+    "capture-area": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "框选区域截屏"
+    },
+    "record-tab": {
+      "suggested_key": { "default": "Alt+R" },
+      "description": "打开录屏控制窗口"
+    }
+  }
+}

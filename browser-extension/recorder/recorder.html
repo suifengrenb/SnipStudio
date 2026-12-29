@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>录屏控制 · SnipStudio</title>
+  <link rel="stylesheet" href="recorder.css" />
+</head>
+<body>
+  <div class="rec">
+    <header class="head">
+      <img src="../icons/icon48.png" alt="" />
+      <div class="title">
+        <b>录屏工作台</b>
+        <span id="modeLabel">标签页录制</span>
+      </div>
+      <button class="close" id="btnClose" title="关闭窗口">✕</button>
+    </header>
+
+    <div class="preview" id="previewBox">
+      <video id="preview" autoplay muted playsinline></video>
+      <div class="placeholder" id="placeholder">
+        <div class="ring"></div>
+        <p>尚未开始录制</p>
+        <small>先选好要录的内容，再点下方按钮</small>
+      </div>
+      <div class="badge hidden" id="stateBadge"><i></i><span id="stateText">录制中</span></div>
+      <div class="countdown hidden" id="countdown">3</div>
+    </div>
+
+    <div class="timer-row">
+      <span class="timer" id="timer">00:00</span>
+      <span class="hint" id="hint">建议先关闭无关窗口与通知</span>
+    </div>
+
+    <div class="options">
+      <label class="opt">
+        <span>录制范围</span>
+        <select id="sourceSelect">
+          <option value="tab">当前标签页（推荐，画面干净）</option>
+          <option value="display">屏幕 / 窗口</option>
+        </select>
+      </label>
+      <div class="opt-grid">
+        <label class="opt">
+          <span>帧率</span>
+          <select id="fpsSelect">
+            <option value="24">24 fps</option>
+            <option value="30" selected>30 fps</option>
+            <option value="60">60 fps</option>
+          </select>
+        </label>
+        <label class="opt">
+          <span>倒计时</span>
+          <select id="countdownSelect">
+            <option value="0">不倒计时</option>
+            <option value="3" selected>3 秒</option>
+            <option value="5">5 秒</option>
+          </select>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" id="micCheck" /> 同时录制麦克风讲解</label>
+      <label class="check"><input type="checkbox" id="systemAudioCheck" /> 录制系统/标签页声音</label>
+    </div>
+
+    <div class="controls">
+      <button class="btn primary" id="btnStart">开始录制</button>
+      <button class="btn hidden" id="btnPause">暂停</button>
+      <button class="btn danger hidden" id="btnStop">停止并保存</button>
+    </div>
+
+    <div class="result hidden" id="result">
+      <span id="resultText">录制完成，已保存为 webm 文件</span>
+      <button class="link" id="btnAgain">再录一段</button>
+    </div>
+
+    <p class="safety">仅在本机录制与保存，不上传；请勿录制账号密码、聊天记录等隐私内容。</p>
+  </div>
+  <script src="recorder.js"></script>
+</body>
+</html>

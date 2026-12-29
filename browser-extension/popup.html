@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>截屏录屏工作台</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="head">
+      <img src="icons/icon48.png" alt="" />
+      <div class="brand">
+        <b>截屏录屏工作台</b>
+        <span>SnipStudio · 本地处理不上传</span>
+      </div>
+      <span class="ver">v1.0</span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="home">快捷操作</button>
+      <button class="tab" data-tab="history">历史截图</button>
+      <button class="tab" data-tab="settings">设置</button>
+    </nav>
+
+    <section class="pane active" id="pane-home">
+      <div class="grid">
+        <button class="action main" id="btnQuick">
+          <span class="ico">▣</span>
+          <span class="txt"><b>快速截屏</b><small>截取当前可见画面并编辑</small></span>
+          <kbd>Alt+S</kbd>
+        </button>
+        <button class="action" id="btnArea">
+          <span class="ico">▧</span>
+          <span class="txt"><b>框选截屏</b><small>拖拽选定区域</small></span>
+          <kbd>Alt+Shift+S</kbd>
+        </button>
+        <button class="action inline" id="btnDelay">
+          <span class="ico">◷</span>
+          <span class="txt"><b>延时截屏</b><small>留出切换窗口的时间</small></span>
+          <select id="delaySelect" title="延时秒数">
+            <option value="0">立即</option>
+            <option value="3" selected>3 秒</option>
+            <option value="5">5 秒</option>
+          </select>
+        </button>
+      </div>
+
+      <div class="section-title">录屏</div>
+      <div class="grid">
+        <button class="action" id="btnRecordTab">
+          <span class="ico">●</span>
+          <span class="txt"><b>标签页录屏</b><small>只录当前网页，画面更干净</small></span>
+          <kbd>Alt+R</kbd>
+        </button>
+        <button class="action" id="btnRecordDisplay">
+          <span class="ico">◉</span>
+          <span class="txt"><b>屏幕 / 窗口录屏</b><small>录制桌面应用或指定窗口</small></span>
+        </button>
+      </div>
+
+      <div class="note">
+        支持标注：画笔、荧光笔、箭头、矩形、文字、步骤序号、马赛克、裁剪、撤销重做，可一键复制或下载。
+      </div>
+      <div class="safety">录屏前请关闭无关窗口与通知，不录账号密码、聊天记录；成片先自己看 1 遍再发。</div>
+    </section>
+
+    <section class="pane" id="pane-history">
+      <div class="hist-head">
+        <span id="historyCount">最近截图（0）</span>
+        <button class="link danger" id="btnClearHistory">清空</button>
+      </div>
+      <div class="history" id="historyList">
+        <div class="empty">还没有保存的截图。编辑图片时点「存历史」即可收录。</div>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-settings">
+      <div class="setting">
+        <label>默认导出格式</label>
+        <select id="formatSelect">
+          <option value="png">PNG（清晰无损，推荐）</option>
+          <option value="jpeg">JPEG（体积小）</option>
+        </select>
+      </div>
+      <div class="setting">
+        <label>JPEG 画质 <b id="qVal">92</b>%</label>
+        <input type="range" id="qualityRange" min="60" max="100" value="92" />
+      </div>
+      <div class="setting">
+        <label>快捷键</label>
+        <div class="keys">
+          <div><span>快速截屏</span><kbd>Alt + S</kbd></div>
+          <div><span>框选截屏</span><kbd>Alt + Shift + S</kbd></div>
+          <div><span>打开录屏</span><kbd>Alt + R</kbd></div>
+          <div><span>编辑器撤销 / 重做</span><kbd>Ctrl + Z / Y</kbd></div>
+          <div><span>编辑器复制 / 下载</span><kbd>Ctrl + C / S</kbd></div>
+        </div>
+        <small class="tip">如快捷键被占用，可在浏览器「扩展程序 → 键盘快捷键」中修改。</small>
+      </div>
+    </section>
+
+    <div class="toast hidden" id="toast"></div>
+  </div>
+  <script src="history.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
